@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>牙贸通 DentalTrade Pro - Demo 预览</title>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #f0f2f5; padding: 30px;
+    }
+    .demo-header {
+      max-width: 1000px; margin: 0 auto 20px;
+      background: linear-gradient(135deg, #1D9E75, #0F6E56);
+      color: white; padding: 24px 30px; border-radius: 12px;
+    }
+    .demo-header h1 { font-size: 22px; margin-bottom: 6px; }
+    .demo-header p { opacity: 0.85; font-size: 13px; }
+    .demo-badge {
+      display: inline-block; padding: 3px 10px; background: rgba(255,255,255,0.2);
+      border-radius: 12px; font-size: 11px; margin-top: 8px;
+    }
+    .demo-container {
+      max-width: 1000px; margin: 0 auto;
+      background: white; border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden;
+    }
+    .demo-nav {
+      display: flex; background: #f8f9fa; border-bottom: 1px solid #e8e6df;
+      overflow-x: auto; padding: 0 8px;
+    }
+    .demo-nav button {
+      padding: 10px 14px; border: none; background: none;
+      font-size: 12px; color: #5f5e5a; cursor: pointer;
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+      white-space: nowrap; font-family: inherit;
+    }
+    .demo-nav button:hover { color: #1D9E75; }
+    .demo-nav button.active { color: #1D9E75; border-bottom-color: #1D9E75; font-weight: 500; }
+    .demo-content { padding: 16px 20px; min-height: 400px; }
+    .demo-section { display: none; }
+    .demo-section.active { display: block; }
+    .demo-section h2 { font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card {
+      background: #f8f9fa; border: 1px solid #e8e6df; border-radius: 8px;
+      padding: 12px; text-align: center;
+    }
+    .stat-value { font-size: 22px; font-weight: 600; color: #1D9E75; }
+    .stat-label { font-size: 11px; color: #5f5e5a; margin-top: 4px; }
+    .page-info {
+      background: #E1F5EE; border: 1px solid #1D9E75; border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 14px; font-size: 12px;
+    }
+    .page-badge {
+      display: inline-block; background: #1D9E75; color: white;
+      padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 500;
+    }
+    .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .action-btn {
+      padding: 10px; background: #f8f9fa; border: 1px solid #d3d1c7;
+      border-radius: 8px; font-size: 12px; color: #2c2c2a; cursor: pointer;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .action-btn:hover { background: #E1F5EE; border-color: #1D9E75; color: #0F6E56; }
+    .product-card {
+      background: #f8f9fa; border: 1px solid #e8e6df; border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 8px;
+    }
+    .product-title { font-size: 12px; font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+    .product-meta { display: flex; gap: 12px; font-size: 11px; color: #5f5e5a; }
+    .insight {
+      margin-top: 8px; padding: 6px 10px; background: #E1F5EE;
+      border-radius: 4px; font-size: 11px; color: #0F6E56; line-height: 1.6;
+    }
+    .kw-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-bottom: 1px solid #f1efef; font-size: 12px;
+    }
+    .kw-badge {
+      padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 500;
+      color: white;
+    }
+    .score-circle {
+      width: 50px; height: 50px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 18px;
+      font-weight: 600; color: white;
+    }
+    .action-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px; background: #f8f9fa; border-radius: 8px; margin-bottom: 6px;
+    }
+    .priority-badge { padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 500; color: white; white-space: nowrap; }
+    .comp-card {
+      background: #f8f9fa; border: 1px solid #e8e6df; border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 8px;
+    }
+    .alert-item {
+      background: #FCEBEB; border: 1px solid #F09595; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 6px; font-size: 11px; color: #A32D2D;
+    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-row input {
+      flex: 1; padding: 8px 10px; border: 1px solid #d3d1c7;
+      border-radius: 8px; font-size: 12px; font-family: inherit;
+    }
+    .btn-primary {
+      padding: 8px 14px; background: #1D9E75; color: white; border: none;
+      border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary:hover { background: #0F6E56; }
+    .filter-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .filter-row select {
+      padding: 6px 8px; border: 1px solid #d3d1c7; border-radius: 8px; font-size: 11px;
+    }
+    .kw-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .kw-tab {
+      padding: 5px 12px; border: 1px solid #d3d1c7; border-radius: 14px;
+      background: white; font-size: 11px; cursor: pointer; font-family: inherit;
+    }
+    .kw-tab.active { background: #1D9E75; color: white; border-color: #1D9E75; }
+    .section-box {
+      background: #f8f9fa; border: 1px solid #e8e6df; border-radius: 8px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .section-box h4 { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .footer-bar {
+      max-width: 1000px; margin: 16px auto 0; text-align: center;
+      font-size: 11px; color: #888780;
+    }
+    .comparison-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+    .comparison-table th, .comparison-table td { border: 1px solid #d3d1c7; padding: 8px 10px; text-align: left; }
+    .comparison-table th { background: #E1F5EE; color: #0F6E56; }
+    .check { color: #639922; }
+    .cross { color: #E24B4A; }
+  </style>
+</head>
+<body>
+
+<div class="demo-header">
+  <h1>🔧 牙贸通 DentalTrade Pro — Demo 预览</h1>
+  <p>专为牙科设备外贸卖家打造 · 全面超越来搜插件</p>
+  <div class="demo-badge">⚡ 此页面为功能预览，实际插件需在 Chrome 扩展模式中加载</div>
+</div>
+
+<div class="demo-container">
+  <div class="demo-nav">
+    <button class="active" onclick="switchDemoTab('demo-dashboard')">仪表盘</button>
+    <button onclick="switchDemoTab('demo-product')">产品分析</button>
+    <button onclick="switchDemoTab('demo-keyword')">关键词</button>
+    <button onclick="switchDemoTab('demo-competitor')">竞品</button>
+    <button onclick="switchDemoTab('demo-doctor')">店铺诊断</button>
+    <button onclick="switchDemoTab('demo-content')">AI内容</button>
+    <button onclick="switchDemoTab('demo-compliance')">合规</button>
+    <button onclick="switchDemoTab('demo-compare')">VS 来搜</button>
+  </div>
+
+  <div class="demo-content">
+    <!-- 仪表盘 -->
+    <div class="demo-section active" id="demo-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value">24</div><div class="stat-label">今日扫描产品</div></div>
+        <div class="stat-card"><div class="stat-value">156</div><div class="stat-label">关键词库</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">监控竞品</div></div>
+        <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">生成报告</div></div>
+      </div>
+      <div class="page-info">
+        <span class="page-badge">搜索结果页</span>
+        <p style="margin-top:6px; color:#0F6E56;">可批量采集产品数据 · 点击「扫描当前页产品」开始</p>
+      </div>
+      <h3 style="font-size:13px; margin-bottom:8px;">快速操作</h3>
+      <div class="action-grid">
+        <button class="action-btn">🔍 扫描当前页产品</button>
+        <button class="action-btn">🏭 分析当前店铺</button>
+        <button class="action-btn">📊 生成运营周报</button>
+        <button class="action-btn">📤 导出数据</button>
+      </div>
+    </div>
+
+    <!-- 产品分析 -->
+    <div class="demo-section" id="demo-product">
+      <h2>智能产品分析</h2>
+      <div class="search-row">
+        <input type="text" value="dental lab bench" readonly>
+        <button class="btn-primary">搜索分析</button>
+      </div>
+      <div class="filter-row">
+        <select><option>全部区域</option><option>美国</option><option>欧洲</option><option>东南亚</option><option>中东</option></select>
+        <select><option>相关度</option><option>价格从低</option><option>订单量</option></select>
+      </div>
+      <div class="product-card">
+        <div class="product-title">CE Certified Dental Lab Bench Stainless Steel Workbench with Dust Collector</div>
+        <div class="product-meta"><span>$280 - $450 / Unit</span><span>MOQ: 1 Unit</span><span>市场匹配: 92分</span></div>
+        <div class="insight">✅ 标题结构优秀：品牌词+认证+产品词+材质+功能词<br>💡 建议增加尺寸规格（如 1200x600x800mm）提高点击转化<br>🌍 欧美市场需求旺盛，建议出价排名前5</div>
+      </div>
+      <div class="product-card">
+        <div class="product-title">High Speed Dental Handpiece Fiber Optic 4 Hole LED</div>
+        <div class="product-meta"><span>$45 - $85 / Piece</span><span>MOQ: 10 Pieces</span><span>市场匹配: 88分</span></div>
+        <div class="insight">✅ 牙钻机关键词组合完整：类型+速度+接口+光纤<br>💡 建议添加灭菌方式（Autoclavable）提升专业度<br>🌍 中东和非洲市场需求增长迅速，建议重点投放</div>
+      </div>
+    </div>
+
+    <!-- 关键词 -->
+    <div class="demo-section" id="demo-keyword">
+      <h2>关键词情报系统</h2>
+      <div class="search-row">
+        <input type="text" value="dental handpiece" readonly>
+        <button class="btn-primary">智能挖掘</button>
+      </div>
+      <div class="kw-tabs">
+        <button class="kw-tab active">热门词</button>
+        <button class="kw-tab">长尾词</button>
+        <button class="kw-tab">竞品词</button>
+        <button class="kw-tab">上升趋势</button>
+      </div>
+      <div style="max-height:350px; overflow-y:auto;">
+        <div class="kw-item"><span><b>dental handpiece</b> <span class="kw-badge" style="background:#E24B4A;">热门</span></span><span style="font-size:11px;color:#5f5e5a;">搜索量: 8.5K | 竞争度: 72% | 趋势: +12%</span></div>
+        <div class="kw-item"><span><b>high speed dental handpiece</b> <span class="kw-badge" style="background:#EF9F27;">上升</span></span><span style="font-size:11px;color:#5f5e5a;">搜索量: 4.2K | 竞争度: 65% | 趋势: +35%</span></div>
+        <div class="kw-item"><span><b>dental lab bench with dust collection</b> <span class="kw-badge" style="background:#185FA5;">长尾</span></span><span style="font-size:11px;color:#5f5e5a;">搜索量: 1.8K | 竞争度: 38% | 趋势: +8%</span></div>
+        <div class="kw-item"><span><b>ce certified dental handpiece</b></span><span style="font-size:11px;color:#5f5e5a;">搜索量: 3.1K | 竞争度: 58% | 趋势: +18%</span></div>
+        <div class="kw-item"><span><b>dental autoclave 18l</b></span><span style="font-size:11px;color:#5f5e5a;">搜索量: 2.6K | 竞争度: 45% | 趋势: +5%</span></div>
+      </div>
+    </div>
+
+    <!-- 竞品 -->
+    <div class="demo-section" id="demo-competitor">
+      <h2>竞品瞭望塔</h2>
+      <button class="btn-primary" style="margin-bottom:12px;">+ 添加监控</button>
+      <div class="comp-card">
+        <div style="font-weight:500; font-size:13px;">DentalEquip Pro Store</div>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <span style="padding:3px 8px; background:#E1F5EE; border-radius:10px; font-size:10px; color:#0F6E56;">监控中</span>
+          <span style="padding:3px 8px; background:#f1efef; border-radius:10px; font-size:10px;">6h更新</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div style="font-weight:500; font-size:13px;">Global Dental Supply Co.</div>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <span style="padding:3px 8px; background:#E1F5EE; border-radius:10px; font-size:10px; color:#0F6E56;">监控中</span>
+          <span style="padding:3px 8px; background:#f1efef; border-radius:10px; font-size:10px;">有更新</span>
+        </div>
+      </div>
+      <h3 style="font-size:12px; margin:12px 0 8px;">最近变动提醒</h3>
+      <div class="alert-item"><b>DentalEquip Pro Store</b> 价格疑似下调 5% — 2小时前</div>
+      <div class="alert-item"><b>行业动态</b> 牙科技工桌类目新增 3 个竞品店铺 — 今天</div>
+    </div>
+
+    <!-- 店铺诊断 -->
+    <div class="demo-section" id="demo-doctor">
+      <h2>AI店铺医生</h2>
+      <button class="btn-primary" style="width:100%; padding:12px; font-size:14px; margin-bottom:16px;">🩺 一键诊断</button>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div class="score-circle" style="background:#EF9F27;">72</div>
+        <div>
+          <div style="font-size:14px; font-weight:500;">演示店铺 - Dental Equipment Supplier</div>
+          <div style="font-size:11px; color:#5f5e5a;">综合健康评分 · 2026/5/22</div>
+        </div>
+      </div>
+      <div class="demo-section-box">
+        <h4>各项得分</h4>
+        <div style="font-size:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;"><span>产品优化</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:100px;height:6px;background:#e8e6df;border-radius:3px;"><div style="width:75%;height:100%;background:#639922;border-radius:3px;"></div></div><span>75</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;"><span>关键词优化</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:100px;height:6px;background:#e8e6df;border-radius:3px;"><div style="width:62%;height:100%;background:#EF9F27;border-radius:3px;"></div></div><span>62</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;"><span>认证展示</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:100px;height:6px;background:#e8e6df;border-radius:3px;"><div style="width:55%;height:100%;background:#E24B4A;border-radius:3px;"></div></div><span>55</span></div>
+        </div>
+      </div>
+      <h4 style="font-size:13px; margin:12px 0 8px;">整改行动清单</h4>
+      <div class="action-item"><span class="priority-badge" style="background:#E24B4A;">紧急</span><div style="font-size:12px; line-height:1.4;"><b>认证展示：</b>产品详情页缺少认证展示，牙科设备买家高度关注 CE/FDA 认证，建议在详情页顶部突出展示</div></div>
+      <div class="action-item"><span class="priority-badge" style="background:#EF9F27;">建议</span><div style="font-size:12px; line-height:1.4;"><b>关键词：</b>关键词覆盖度不足，建议使用关键词情报系统补充行业热词和长尾词</div></div>
+    </div>
+
+    <!-- AI内容 -->
+    <div class="demo-section" id="demo-content">
+      <h2>AI 内容引擎</h2>
+      <div class="section-box">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:12px; margin-bottom:10px;">
+          <div><label style="font-size:11px;color:#5f5e5a;">产品类型</label><br><select style="width:100%;padding:5px;"><option>牙科技工桌</option><option>牙钻机</option></select></div>
+          <div><label style="font-size:11px;color:#5f5e5a;">目标语言</label><br><select style="width:100%;padding:5px;"><option>English</option><option>Español</option><option>العربية</option></select></div>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:10px;">✨ AI 生成内容</button>
+      </div>
+      <div class="section-box" style="background:#E1F5EE; border-color:#1D9E75;">
+        <h4 style="color:#0F6E56;">AI 生成结果（英语标题）</h4>
+        <div style="font-size:12px; line-height:1.6; background:white; padding:8px 10px; border-radius:6px; margin-top:6px;">
+          <b>CE Certified Dental Lab Bench | Stainless Steel | Dust Collector & LED Light for Dental Lab</b><br><br>
+          <b>Description:</b> Professional Dental Lab Bench designed for dental laboratories and clinics. Featuring stainless steel tabletop, built-in dust collection system, and adjustable LED lighting. Manufactured with premium materials to ensure durability and reliability.<br><br>
+          <b>Certifications:</b> CE, ISO 13485, FDA Registered<br>
+          <b>Warranty:</b> 2 Years
+        </div>
+        <button style="margin-top:8px; padding:5px 12px; background:#378ADD; color:white; border:none; border-radius:4px; font-size:11px; cursor:pointer;">📋 复制内容</button>
+      </div>
+    </div>
+
+    <!-- 合规 -->
+    <div class="demo-section" id="demo-compliance">
+      <h2>合规导航</h2>
+      <select style="width:100%; padding:8px; border:1px solid #d3d1c7; border-radius:8px; font-size:12px; margin-bottom:14px;">
+        <option>美国 (FDA)</option>
+        <option>欧盟 (CE/MDR)</option>
+        <option selected>沙特 (SFDA)</option>
+        <option>巴西 (ANVISA)</option>
+      </select>
+      <div class="section-box">
+        <h4>沙特阿拉伯 市场监管</h4>
+        <div style="font-size:12px; color:#0F6E56;">监管机构: SFDA (Saudi Food and Drug Authority)</div>
+        <div style="font-size:12px; color:#0F6E56;">医疗器械分类: Medical Device</div>
+      </div>
+      <div class="section-box">
+        <h4>核心合规要求</h4>
+        <ul style="padding-left:16px; font-size:12px; line-height:1.8;">
+          <li>SFDA 医疗器械注册</li>
+          <li>CE 或 FDA 认证优先接受</li>
+          <li>ISO 13485 证书</li>
+          <li>阿拉伯语标签和 IFU</li>
+          <li>当地授权代表</li>
+          <li>产品自由销售证明 (CFS)</li>
+        </ul>
+      </div>
+      <div class="section-box" style="background:#E1F5EE; border-color:#1D9E75;">
+        <h4 style="color:#0F6E56;">牙贸通合规建议</h4>
+        <ul style="padding-left:16px; font-size:11px; line-height:1.6;">
+          <li>持有 CE 或 FDA 认证可大幅缩短 SFDA 注册时间</li>
+          <li>建议优先取得 ISO 13485 质量管理体系认证（全球通用）</li>
+          <li>产品标签和说明书需使用阿拉伯语</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- VS 来搜 -->
+    <div class="demo-section" id="demo-compare">
+      <h2>牙贸通 vs 来搜 — 功能对比</h2>
+      <table class="comparison-table">
+        <tr>
+          <th>功能维度</th><th>来搜插件</th><th>牙贸通 DentalTrade Pro</th><th>优势说明</th>
+        </tr>
+        <tr>
+          <td><b>行业定位</b></td>
+          <td>通用外贸工具</td>
+          <td>✅ 牙科设备垂直领域专家</td>
+          <td>内置牙科专业术语词库，理解行业语境</td>
+        </tr>
+        <tr>
+          <td><b>AI 能力</b></td>
+          <td>数据展示，需自行判断</td>
+          <td>✅ 数据 + 可执行操作建议</td>
+          <td>不只是说"有问题"，还告诉你"怎么改"</td>
+        </tr>
+        <tr>
+          <td><b>多语言</b></td>
+          <td>仅英文</td>
+          <td>✅ 英/西/阿/葡/法 5语种</td>
+          <td>覆盖您的欧美/东南亚/中东市场</td>
+        </tr>
+        <tr>
+          <td><b>合规支持</b></td>
+          <td>❌ 无</td>
+          <td>✅ 6大目标市场法规指南</td>
+          <td>FDA/CE/MDR/SFDA 一站查询</td>
+        </tr>
+        <tr>
+          <td><b>市场洞察</b></td>
+          <td>❌ 无</td>
+          <td>✅ 区域化需求分析</td>
+          <td>欧美/东南亚/中东 分区域数据</td>
+        </tr>
+        <tr>
+          <td><b>竞品监控</b></td>
+          <td>手动查看</td>
+          <td>✅ 自动监控 + 通知推送</td>
+          <td>6小时自动检测，价格变动立即提醒</td>
+        </tr>
+        <tr>
+          <td><b>内容生成</b></td>
+          <td>❌ 无</td>
+          <td>✅ AI多语种内容生成</td>
+          <td>标题/描述/关键词 一键生成</td>
+        </tr>
+        <tr>
+          <td><b>价格</b></td>
+          <td>月卡¥199 + 周卡¥99</td>
+          <td>✅ 核心功能永久免费</td>
+          <td>降维打击 🎯</td>
+        </tr>
+      </table>
+      <div style="background:#E1F5EE; border:1px solid #1D9E75; border-radius:8px; padding:14px; margin-top:12px;">
+        <h4 style="color:#0F6E56; margin-bottom:8px;">🏆 牙贸通独家优势（来搜完全没有的功能）</h4>
+        <ul style="padding-left:16px; font-size:12px; line-height:1.8; color:#0F6E56;">
+          <li><b>市场脉搏模块</b> — 分区域市场需求分析，选品不再盲目</li>
+          <li><b>AI内容引擎</b> — 多语种产品文案一键生成，省去翻译费用</li>
+          <li><b>合规导航</b> — 6大市场医疗器械合规要求一键查询</li>
+          <li><b>垂直行业知识图谱</b> — 理解牙科技工桌/牙钻机/灭菌器的专业参数</li>
+          <li><b>核心功能免费</b> — 来搜收费的功能，牙贸通免费提供</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-bar">
+  牙贸通 DentalTrade Pro v1.0.0 · 专为牙科设备外贸卖家打造 · 核心功能永久免费
+</div>
+
+<script>
+function switchDemoTab(tabId) {
+  document.querySelectorAll('.demo-nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.demo-section').forEach(function(s) { s.classList.remove('active'); });
+  event.target.classList.add('active');
+  var el = document.getElementById(tabId);
+  if (el) el.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "牙贸通 DentalTrade Pro",
+  "version": "1.0.0",
+  "description": "牙科设备外贸运营提效工具 — 智能产品分析、关键词优化、竞品监控、AI店铺诊断、合规导航，全面超越来搜",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.alibaba.com/*",
+    "https://*.alibaba.com/*",
+    "https://offer.alibaba.com/*",
+    "https://www.amazon.com/*",
+    "https://www.made-in-china.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "牙贸通 DentalTrade Pro"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.alibaba.com/*",
+        "https://*.alibaba.com/*",
+        "https://offer.alibaba.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles/inject.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "modules/*.js",
+        "data/*.json",
+        "styles/*.css",
+        "icons/*.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

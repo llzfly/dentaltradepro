@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "name": "牙贸通 DentalTrade Pro",
+  "description": "牙科设备外贸运营提效浏览器扩展",
+  "features": {
+    "smartProductAnalyzer": {
+      "name": "智能产品分析",
+      "description": "产品360度数据采集与AI优化建议",
+      "vs_laisou": "来搜只做数据展示，牙贸通额外提供AI诊断和操作建议"
+    },
+    "keywordIntel": {
+      "name": "关键词情报系统",
+      "description": "牙科行业专用词库+多语种关键词挖掘",
+      "vs_laisou": "来搜缺乏行业垂直词库，牙贸通内置牙科专业术语和多语种支持"
+    },
+    "competitorWatchtower": {
+      "name": "竞品瞭望塔",
+      "description": "实时竞品监控+价格变动预警",
+      "vs_laisou": "来搜只能手动查看竞品，牙贸通支持主动监控和推送通知"
+    },
+    "aiStoreDoctor": {
+      "name": "AI店铺医生",
+      "description": "一键诊断+分步整改方案",
+      "vs_laisou": "来搜的诊断报告停留在描述层面，牙贸通提供优先级排序的可执行清单"
+    },
+    "marketPulse": {
+      "name": "市场脉搏",
+      "description": "分区域市场需求分析与趋势预测",
+      "vs_laisou": "来搜无此功能，为牙贸通独有"
+    },
+    "contentEngine": {
+      "name": "AI内容引擎",
+      "description": "多语言产品标题/描述/关键词智能生成",
+      "vs_laisou": "来搜无此功能，为牙贸通独有"
+    },
+    "complianceGuide": {
+      "name": "合规导航",
+      "description": "6大目标市场医疗器械合规指南",
+      "vs_laisou": "来搜无此功能，为牙贸通独有"
+    },
+    "exportCenter": {
+      "name": "一键导出中心",
+      "description": "多格式数据导出+自定义报表模板",
+      "vs_laisou": "来搜导出功能有限，牙贸通支持HTML周报自动生成和多格式导出"
+    }
+  },
+  "techStack": {
+    "manifest": "Manifest V3",
+    "architecture": "Content Script + Service Worker + Popup",
+    "storage": "Chrome Storage API + IndexedDB",
+    "ai": "LLM API Integration Ready"
+  },
+  "pricing": {
+    "free": ["产品分析", "关键词挖掘", "店铺诊断", "合规查询", "基础导出"],
+    "premium": ["竞品实时监控", "AI内容生成", "市场趋势预测", "高级报表"]
+  }
+}

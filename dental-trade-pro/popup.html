@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>牙贸通 DentalTrade Pro</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">&#x1F9B7;</span>
+        <div class="logo-text">
+          <h1>牙贸通</h1>
+          <span class="subtitle">DentalTrade Pro</span>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="status-indicator" class="status-dot active"></span>
+        <span id="status-text">就绪</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard">仪表盘</button>
+      <button class="nav-tab" data-tab="product">产品分析</button>
+      <button class="nav-tab" data-tab="keyword">关键词</button>
+      <button class="nav-tab" data-tab="competitor">竞品</button>
+      <button class="nav-tab" data-tab="doctor">店铺诊断</button>
+      <button class="nav-tab" data-tab="content">AI内容</button>
+      <button class="nav-tab" data-tab="compliance">合规</button>
+    </nav>
+
+    <main class="content">
+      <!-- 仪表盘 -->
+      <section id="dashboard" class="tab-content active">
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-products">--</div>
+            <div class="stat-label">今日扫描产品</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-keywords">--</div>
+            <div class="stat-label">关键词库</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-competitors">--</div>
+            <div class="stat-label">监控竞品</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-reports">--</div>
+            <div class="stat-label">生成报告</div>
+          </div>
+        </div>
+
+        <div class="current-page-info" id="current-page-info">
+          <h3>当前页面</h3>
+          <div id="page-detection">等待页面检测...</div>
+        </div>
+
+        <div class="quick-actions">
+          <h3>快速操作</h3>
+          <div class="action-grid">
+            <button class="action-btn" data-action="scan-products">扫描当前页产品</button>
+            <button class="action-btn" data-action="analyze-store">分析当前店铺</button>
+            <button class="action-btn" data-action="generate-report">生成运营周报</button>
+            <button class="action-btn" data-action="export-data">导出数据</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 产品分析 -->
+      <section id="product" class="tab-content">
+        <div class="section-header">
+          <h2>智能产品分析</h2>
+          <div class="search-box">
+            <input type="text" id="product-search" placeholder="输入产品关键词，如 dental lab bench">
+            <button id="product-search-btn">搜索分析</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="product-region-filter">
+            <option value="all">全部区域</option>
+            <option value="us">美国</option>
+            <option value="eu">欧洲</option>
+            <option value="sea">东南亚</option>
+            <option value="me">中东</option>
+          </select>
+          <select id="product-sort">
+            <option value="relevance">相关度</option>
+            <option value="price_asc">价格从低</option>
+            <option value="price_desc">价格从高</option>
+            <option value="orders">订单量</option>
+          </select>
+        </div>
+        <div id="product-results" class="results-container">
+          <div class="empty-state">输入关键词开始分析</div>
+        </div>
+      </section>
+
+      <!-- 关键词情报 -->
+      <section id="keyword" class="tab-content">
+        <div class="section-header">
+          <h2>关键词情报系统</h2>
+          <div class="keyword-actions">
+            <input type="text" id="keyword-input" placeholder="输入种子关键词">
+            <button id="keyword-search-btn">智能挖掘</button>
+          </div>
+        </div>
+        <div class="keyword-tabs">
+          <button class="kw-tab active" data-kw="hot">行业热词</button>
+          <button class="kw-tab" data-kw="longtail">长尾词</button>
+          <button class="kw-tab" data-kw="competitor">竞品词</button>
+          <button class="kw-tab" data-kw="rising">上升趋势</button>
+        </div>
+        <div id="keyword-results" class="results-container">
+          <div class="empty-state">输入种子关键词，AI智能挖掘相关词汇</div>
+        </div>
+      </section>
+
+      <!-- 竞品瞭望塔 -->
+      <section id="competitor" class="tab-content">
+        <div class="section-header">
+          <h2>竞品瞭望塔</h2>
+          <button id="add-competitor-btn" class="btn-primary">+ 添加监控</button>
+        </div>
+        <div id="competitor-list" class="results-container">
+          <div class="empty-state">添加竞品店铺或产品开始监控</div>
+        </div>
+        <div id="competitor-alerts" class="alerts-container"></div>
+      </section>
+
+      <!-- AI店铺诊断 -->
+      <section id="doctor" class="tab-content">
+        <div class="section-header">
+          <h2>AI店铺医生</h2>
+          <button id="run-diagnosis-btn" class="btn-primary btn-large">一键诊断</button>
+        </div>
+        <div id="diagnosis-result" class="results-container">
+          <div class="empty-state">点击诊断按钮，AI将全面分析您的店铺</div>
+        </div>
+      </section>
+
+      <!-- AI内容引擎 -->
+      <section id="content" class="tab-content">
+        <div class="section-header">
+          <h2>AI内容引擎</h2>
+        </div>
+        <div class="content-form">
+          <div class="form-group">
+            <label>产品类型</label>
+            <select id="content-product-type">
+              <option value="dental_lab_bench">牙科技工桌</option>
+              <option value="dental_handpiece">牙钻机/手机</option>
+              <option value="dental_chair">牙科治疗椅</option>
+              <option value="dental_autoclave">灭菌器</option>
+              <option value="dental_xray">X光机</option>
+              <option value="dental_implant">种植体</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>目标语言</label>
+            <select id="content-language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="ar">العربية</option>
+              <option value="pt">Português</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>生成内容类型</label>
+            <select id="content-type">
+              <option value="title">产品标题</option>
+              <option value="description">产品描述</option>
+              <option value="keywords">关键词列表</option>
+              <option value="full">完整产品页</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>产品卖点/特性（可选）</label>
+            <textarea id="content-features" rows="3" placeholder="例如：CE认证、不锈钢台面、静音电机、2年保修"></textarea>
+          </div>
+          <button id="generate-content-btn" class="btn-primary btn-large">AI生成内容</button>
+        </div>
+        <div id="content-result" class="results-container"></div>
+      </section>
+
+      <!-- 合规导航 -->
+      <section id="compliance" class="tab-content">
+        <div class="section-header">
+          <h2>合规导航</h2>
+          <select id="compliance-market">
+            <option value="us">美国 (FDA)</option>
+            <option value="eu">欧盟 (CE/MDR)</option>
+            <option value="sa">沙特 (SFDA)</option>
+            <option value="br">巴西 (ANVISA)</option>
+            <option value="jp">日本 (PMDA)</option>
+            <option value="au">澳大利亚 (TGA)</option>
+          </select>
+        </div>
+        <div id="compliance-info" class="results-container">
+          <div class="empty-state">选择目标市场查看合规要求</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>牙贸通 v1.0.0</span>
+      <span class="separator">|</span>
+      <span>核心功能永久免费</span>
+    </footer>
+  </div>
+
+  <script src="modules/utils.js"></script>
+  <script src="modules/dental-knowledge.js"></script>
+  <script src="modules/product-analyzer.js"></script>
+  <script src="modules/keyword-intel.js"></script>
+  <script src="modules/competitor-watchtower.js"></script>
+  <script src="modules/store-doctor.js"></script>
+  <script src="modules/market-pulse.js"></script>
+  <script src="modules/content-engine.js"></script>
+  <script src="modules/compliance-guide.js"></script>
+  <script src="modules/export-center.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
